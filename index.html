@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ICT Grade 5 Mock Exam</title>
+<meta name="claude:search" content="A timed multiple-choice and true/false mock exam for Grade 5 ICT, laid out like a computer-based test. Answer questions on hardware, data units, networks, troubleshooting, folders, safety and spreadsheets, then see your score and review. Question order and multiple-choice answers shuffle on every attempt.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f6fc;--card:#fff;--ink:#172033;--line:#d5dceb;--blue:#1d4ed8;--on:#fff;--soft:#e2ebff;--ok:#0f7a4a;--bad:#c22b2b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1422;--card:#182033;--ink:#eef2fb;--line:#36425f;--blue:#7aa5ff;--on:#0b1020;--soft:#26386a;--ok:#4ed69a;--bad:#ff8c8c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1422;--card:#182033;--ink:#eef2fb;--line:#36425f;--blue:#7aa5ff;--on:#0b1020;--soft:#26386a;--ok:#4ed69a;--bad:#ff8c8c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+h1,h2{margin:0 0 12px;line-height:1.3}h2{font-size:1.2rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px}
+button:hover{background:var(--ink);color:var(--card)}
+button:disabled{opacity:.4}
+.p{background:var(--blue);border-color:var(--blue);color:var(--on);font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.sel,.done{background:var(--soft)}.sel{border:2px solid var(--blue)}
+.row{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.nav{display:flex;flex-wrap:wrap;gap:6px}.nav button{width:44px;padding:6px 0}
+.nav .flag{border:3px solid #f59e0b}.nav .now{outline:3px solid var(--blue)}
+.row .fbtn:hover{background-color: var(--bad);}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// Multiple choice: question, correct, three wrong. True/False: question, "True" or "False"
+const Q=[
+["Which is the smallest unit of data?","Bit","Byte","Kilobyte","Megabyte"],
+["How many bits make 1 byte?","8","2","10","1024"],
+["1 GB is equal to…","1024 MB","1024 KB","1024 TB","8 MB"],
+["How many bytes is the word “Cat”?","3","1","8","24"],
+["What does Mbps measure?","How fast data moves over a connection","How much a disk can store","How big a screen is","How fast the CPU works"],
+["What does GHz measure?","Processor (CPU) speed","Download size","Storage space","Screen brightness"],
+["Which is an input device?","Scanner","Monitor","Printer","Speaker"],
+["Which is a storage device?","SSD","Router","Web camera","HDMI cable"],
+["Which cable sends picture and sound to a screen?","HDMI cable","Ethernet cable","Power cable","Telephone cable"],
+["LAN stands for…","Local Area Network","Large Access Network","Long Area Node","Local Application Name"],
+["Which is a closed network?","A school intranet","The Internet","The World Wide Web","A public search engine"],
+["What does an ISP do?","Provides an Internet connection","Stores paper files","Prints documents","Creates formulas"],
+["What is the first step to solve a computer problem?","Identify the problem","Try the solutions","Review","Plan solutions"],
+["The computer is connected to a screen, but nothing shows. What should you check?","The HDMI cable","The keyboard","The microphone","The scanner"],
+["A video call is poor on Wi-Fi. What can help?","Use an Ethernet cable","Delete your photos","Change the keyboard","Use a scanner"],
+["There is not enough space to save files. What should you do?","Move old files to an external drive","Buy a new keyboard","Turn up the volume","Rename the Wi-Fi"],
+["An app opens very slowly. Which can help?","Restart and delete unwanted apps","Unplug the microphone","Make the screen brighter","Print the file"],
+["To make a new folder, right-click an empty space, then choose…","New → Folder","Save → Print","Copy → Paste","Delete → Yes"],
+["A folder inside a main folder is called a…","Subfolder","Spreadsheet","Browser","Router"],
+["Which should you keep private?","Your password","Your favorite color","A school subject","The name of a country"],
+["How do you usually read a QR code?","Scan it with a camera","Speak into a microphone","Type on a keyboard","Plug in a USB drive"],
+["In Excel, cell C4 is in…","Column C, row 4","Row C, column 4","Column 4, row C","Sheet C, page 4"],
+["Which is a correct Excel formula?","=A1+A2","A1+A2=","A1=+A2","+A1 A2="],
+["Smart objects connected to the Internet are called…","Internet of Things","Intranet","Input devices","Spreadsheets"],
+["Sharing your full name and address on the Internet is _____.","unsafe","safe","important","recommended"],
+["A/An _____ connects the laptop to the router.","Ethernet cable","Bluetooth","HDMI","CPU"],
+["Folders help organize files on the computer.","True"],
+["Checking the Wi-Fi signal on your device is one solution to the browser running slow.","True"],
+["An external hard drive is like an HDD but much faster.","False"],
+["Which is an output device?", "Monitor", "Keyboard", "Scanner", "Microphone"],
+["Which device records video for a video call?", "Web camera", "Speaker", "Printer", "Monitor"],
+["What does a speaker do?", "Plays sound", "Scans paper", "Saves files", "Types text"],
+["Which is the largest unit?", "Terabyte", "Gigabyte", "Megabyte", "Kilobyte"],
+["How many bytes are in 2 KB?", "2048", "2000", "1024", "16"],
+["One byte can store…", "one character", "one video", "one folder", "one website"],
+["In “MB”, what does the capital B mean?", "Byte", "Bit", "Binary", "Browser"],
+["Which is a smart object?", "A watch connected to the Internet", "A paper book", "A wooden chair", "A pencil"],
+["What do you do in the Review step?", "Check that the problem is fixed", "Buy a new computer", "Ignore the result", "Delete all files"],
+["How do you open the shortcut menu?", "Right-click", "Double-click", "Press Enter", "Move the mouse"],
+["Which is the best folder name for science homework?", "Science Homework", "asdfg", "New folder", "123"],
+["You get a link from someone you don’t know. What should you do?", "Do not open it", "Open it quickly", "Send it to friends", "Reply with your password"],
+["Which is part of file management?", "Moving and saving files", "Measuring CPU speed", "Making cables", "Charging a laptop"],
+["MS Excel is mainly used to…", "organize numbers and calculate", "edit videos", "browse websites", "play music"],
+["Columns in Excel go…", "down", "across", "in circles", "diagonally"],
+["Which sign multiplies in Excel?", "*", "x", "÷", "&"],
+["Which sign divides in Excel?", "/", "%", ":", "#"],
+["A1 = 4 and B1 = 5. What does =A1*B1 show?", "20", "9", "45", "1"],
+["A keyboard is an output device.", "False"],
+["A flash memory is small and easy to carry.", "True"],
+["Internet of Things devices work with no connection at all.", "False"]
+];
+const app=document.getElementById('app'),last={},MIN=40;
+let a,i,end,timer,asking;
+const sh=x=>{for(let k=x.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[x[k],x[j]]=[x[j],x[k]]}return x};
+function start(){
+  // Multiple-choice answers move each attempt; True/False stays in a fixed order
+  a=sh(Q.map((q,id)=>{const tf=q.length===2;let o=['True','False'];if(!tf){do{o=sh(q.slice(1))}while(o.indexOf(q[1])===last[id]);last[id]=o.indexOf(q[1])}return{q:q[0],c:q[1],o,tf,pick:null,flag:false}}));
+  i=0;asking=false;end=Date.now()+MIN*60000;clearInterval(timer);timer=setInterval(tick,500);draw();scrollTo(0,0);
+}
+function tick(){
+  const s=Math.max(0,Math.ceil((end-Date.now())/1000)),c=document.getElementById('clock');
+  if(c)c.textContent=`⏱ ${s/60|0}:${String(s%60).padStart(2,'0')}`;
+  if(!s)finish();
+}
+function draw(){
+  const x=a[i],left=a.filter(q=>q.pick===null).length;
+  app.innerHTML=`<div class="row"><b>Question ${i+1} of ${a.length}</b><b id="clock"></b></div>
+  <div class="card">${x.tf?'<p>True or false?</p>':''}<h2>${x.q}</h2>${x.o.map((o,k)=>`<button class="opt ${x.pick===k?'sel':''}" aria-pressed="${x.pick===k}" data-do="pick" data-k="${k}">${x.tf?['✓ ','✗ '][k]:'ABCD'[k]+'. '}${o}</button>`).join('')}</div>
+  <div class="row"><button data-do="go" data-k="${i-1}" ${i?'':'disabled'}>← Back</button><button class="fbtn" data-do="flag">${x.flag?'Remove flag':'⚑ Flag'}</button><button data-do="go" data-k="${i+1}" ${i<a.length-1?'':'disabled'}>Next →</button></div>
+  <div class="card nav">${a.map((q,k)=>`<button class="${q.pick===null?'':'done'} ${q.flag?'flag':''} ${k===i?'now':''}" data-do="go" data-k="${k}">${k+1}</button>`).join('')}</div>
+  ${asking?`<div class="card">${left?`Unanswered: ${left}. `:''}Submit now? <button class="p" data-do="finish">Yes, submit</button> <button data-do="keep">Keep working</button></div>`:`<button class="p" data-do="ask">Submit exam</button>`}`;
+  tick();
+}
+function finish(){
+  clearInterval(timer);
+  const n=a.filter(q=>q.o[q.pick]===q.c).length,pc=Math.round(n/a.length*100);
+  app.innerHTML=`<div class="card"><h1>Score: ${n} / ${a.length} (${pc}%)</h1><p>${pc>=85?'Excellent work!':pc>=60?'Good job. Check the ones you missed.':'Keep practicing. Read the recap and try again!'}</p><button class="p" data-do="start">Try again (new shuffle)</button></div>`+
+  a.map((q,k)=>{const ok=q.o[q.pick]===q.c;return `<div class="card"><b>${k+1}. ${q.q}</b><div class="${ok?'ok':'bad'}">${ok?'✓':'✗'} Your answer: ${q.pick===null?'none':q.o[q.pick]}</div>${ok?'':`<div class="ok">Correct answer: ${q.c}</div>`}</div>`}).join('');
+  scrollTo(0,0);
+}
+app.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset.do,k=+b.dataset.k;
+  if(d==='start')return start();
+  if(d==='finish')return finish();
+  if(d==='pick')a[i].pick=k;
+  if(d==='go')i=k;
+  if(d==='flag')a[i].flag=!a[i].flag;
+  if(d==='ask')asking=true;
+  if(d==='keep')asking=false;
+  draw();
+};
+app.innerHTML=`<div class="card"><h1>ICT Grade 5 Mock Exam</h1><p>${Q.length} questions · ${MIN} minutes · choose one answer for each.</p><button class="p" data-do="start">Start exam</button></div>`;
+</script>
+</body>
+</html>
